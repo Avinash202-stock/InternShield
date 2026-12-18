@@ -1,0 +1,46 @@
+# Render Blueprint — deploys InternShield as a free web service.
+# Docs: https://render.com/docs/blueprint-spec
+#
+# How to use:
+#   1. Push this repo to GitHub.
+#   2. Go to https://dashboard.render.com/new/blueprint
+#   3. Connect your GitHub repo — Render finds this file automatically.
+#   4. Click "Apply" — the service is live in ~2 minutes.
+#
+# Free-tier limits (as of 2025):
+#   • 512 MB RAM, shared CPU
+#   • Service sleeps after 15 min of inactivity (first request wakes it in ~30 s)
+#   • 750 compute-hours/month (enough for one always-on service)
+#   • Persistent disk: 1 GB free (used for the SQLite database)
+
+services:
+  - type: web
+    name: internshield
+    runtime: python
+    region: oregon          # pick the region closest to your users
+    plan: free
+
+    # Build: install dependencies + package
+    buildCommand: pip install -r requirements.txt && pip install -e . --no-deps
+
+    # Start: gunicorn with the application factory
+    # WEB_CONCURRENCY is set to 1 on the free tier (512 MB RAM).
+    startCommand: gunicorn -b 0.0.0.0:$PORT -w ${WEB_CONCURRENCY:-1} --timeout 60 internshield.app:create_app()
+
+    # PYTHONPATH so gunicorn can find the src/ layout
+    envVars:
+      - key: PYTHONPATH
+        value: src
+      - key: INTERNSHIELD_DEMO
+        value: "true"
+      - key: INTERNSHIELD_HOST
+        value: "0.0.0.0"
+      - key: INTERNSHIELD_DB
+        value: /data/internshield.db
+      # Render injects PORT automatically; we reference it in startCommand above.
+
+    # Persistent disk keeps the SQLite database across deploys and restarts.
+    disk:
+      name: internshield-data
+      mountPath: /data
+      sizeGB: 1

@@ -1,0 +1,19 @@
+name: CI
+on: [push, pull_request]
+permissions: {contents: read}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy: {matrix: {python: ["3.11", "3.12"]}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "${{ matrix.python }}", cache: pip}
+      - run: pip install -r requirements-dev.txt
+      # Install the package in editable mode so src/ is on sys.path for all tools.
+      # This replaces the conftest.py sys.path hack and makes ruff/bandit consistent.
+      - run: pip install -e . --no-deps
+      - run: ruff check src tests scripts
+      - run: bandit -r src -q
+      - run: pip-audit -r requirements.txt
+      - run: pytest -q

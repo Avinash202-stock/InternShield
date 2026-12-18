@@ -1,0 +1,66 @@
+[
+  {
+    "id": "benign-1",
+    "label": "Benign",
+    "expected": "Low Risk",
+    "subject": "Software Engineering Internship - Interview Invitation",
+    "sender": "recruiting@infosys.com",
+    "body": "Hello Priya,\n\nThank you for applying to the Software Engineering Internship. We would like to invite you to a 30-minute video interview on Monday. Please confirm a time that works for you by replying to this email.\n\nWe never ask candidates for any fee or payment at any stage. Details about the role are on https://www.infosys.com/careers.\n\nRegards,\nTalent Acquisition"
+  },
+  {
+    "id": "benign-2",
+    "label": "Benign",
+    "expected": "Low Risk",
+    "subject": "Your application to Data Analyst Intern",
+    "sender": "jobs@internshala.com",
+    "body": "Hi Rahul,\n\nYour application has been received. Our team will review it and contact you within two weeks. You can track your status at https://internshala.com/student/dashboard.\n\nBest wishes,\nInternshala"
+  },
+  {
+    "id": "benign-3",
+    "label": "Benign",
+    "expected": "Low Risk",
+    "subject": "Campus drive schedule",
+    "sender": "placements@college.ac.in",
+    "body": "Dear Rohan,\n\nThe campus placement drive for Microsoft starts next Tuesday in Hall B. Please carry your resume and student ID. See https://careers.microsoft.com for open roles."
+  },
+  {
+    "id": "susp-1",
+    "label": "Suspicious",
+    "expected": "Medium Risk",
+    "subject": "Work from home opportunity",
+    "sender": "hr.talent.hub@gmail.com",
+    "body": "Dear Candidate,\n\nYou have been shortlisted for a remote data-entry internship. Please contact our manager on WhatsApp to continue. Apply here: https://forms.talent-hub-careers.com/apply\n\nThanks"
+  },
+  {
+    "id": "susp-2",
+    "label": "Suspicious",
+    "expected": "Medium Risk",
+    "subject": "Internship offer - respond today only",
+    "sender": "careers@wipro.com",
+    "body": "Hi Ankit,\n\nYour internship offer expires today. Please reply on WhatsApp at +91 98765 43210 to accept. Role details: https://www.wipro.com/careers\n\nRegards,\nHR Team"
+  },
+  {
+    "id": "mal-1",
+    "label": "Malicious",
+    "expected": "High Risk",
+    "subject": "URGENT: Selected for Google Internship - Pay Registration Fee",
+    "sender": "hr@g00gle-careers.xyz",
+    "body": "Dear Student,\n\nCongratulations! You have been selected for the Google Internship with guaranteed selection and no interview. Earn Rs 5000 per day working from home.\n\nTo confirm your seat pay a refundable registration fee of Rs 1999 via UPI or Paytm within 24 hours. Also send your Aadhaar number and bank account details and share the OTP you receive.\n\nPay here: http://192.168.44.12/pay/secure-login\nDo not tell anyone about this confidential offer."
+  },
+  {
+    "id": "mal-2",
+    "label": "Malicious",
+    "expected": "High Risk",
+    "subject": "Offer letter - Amazon Work From Home",
+    "sender": "amazon.recruit@outlook.com",
+    "body": "Dear Applicant,\n\nYour offer letter is attached as OfferLetter_Amazon.exe. Download and open it immediately. Send a copy of your passport and enter your password at http://amazon-jobs.top/signin@185.220.101.4/verify to activate your account. Contact us on Telegram."
+  },
+  {
+    "id": "mal-3",
+    "label": "Malicious",
+    "expected": "High Risk",
+    "subject": "Training kit charges - Wipro internship",
+    "sender": "careers@wipr0.com",
+    "body": "Hello,\n\nPay the training kit charges of Rs 4500 through Google Pay and reply with your PAN card and CVV for verification. Last chance, limited seats! https://wipr0-careers.wixsite.com/apply"
+  }
+]

@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InternShield 2.0 — Phishing & Scam Email Detector</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<!-- ── HEADER ── -->
+<header class="topbar">
+  <div class="brand">
+    <svg class="brand-icon" viewBox="0 0 36 40" fill="none" aria-hidden="true">
+      <path d="M18 2L4 8v12c0 9 6.3 17.4 14 20 7.7-2.6 14-11 14-20V8L18 2Z" fill="var(--accent)" opacity=".18"/>
+      <path d="M18 2L4 8v12c0 9 6.3 17.4 14 20 7.7-2.6 14-11 14-20V8L18 2Z" stroke="var(--accent)" stroke-width="2" fill="none"/>
+      <path d="M13 20l3.5 3.5 7-7" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div class="brand-text">
+      <span class="brand-name">InternShield</span>
+      <span class="brand-ver">v2.0</span>
+    </div>
+  </div>
+
+  <nav aria-label="Main navigation">
+    <button class="nav-btn active" data-view="analyze">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      Scan Email
+    </button>
+    <button class="nav-btn" data-view="url">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+      URL Scanner
+    </button>
+    <button class="nav-btn" data-view="feed">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+      History
+    </button>
+    <button class="nav-btn" data-view="dash">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+      Dashboard
+    </button>
+  </nav>
+
+  <div class="topbar-right">
+    <span class="privacy-note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      100% offline · links never opened
+    </span>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark mode" title="Toggle light/dark mode">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="display:none"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ══════════════════════════════════
+       VIEW: ANALYZE
+  ══════════════════════════════════ -->
+  <section id="v-analyze" class="view active">
+    <div class="analyze-grid">
+
+      <!-- Left: Input form -->
+      <div class="card form-card">
+        <div class="card-head">
+          <h2>Paste Suspicious Email</h2>
+          <p class="card-sub">Fill in what you have — at minimum paste the message body</p>
+        </div>
+
+        <form id="form" novalidate>
+          <div class="field-row">
+            <label for="sample">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+              Try a sample
+            </label>
+            <select id="sample">
+              <option value="">Choose a demo email...</option>
+            </select>
+          </div>
+
+          <div class="field-row">
+            <label for="sender">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              Sender (From)
+            </label>
+            <input id="sender" type="text" maxlength="320" autocomplete="off" spellcheck="false" placeholder="e.g. hr@company.com">
+          </div>
+
+          <div class="field-row">
+            <label for="subject">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="14" y2="18"/></svg>
+              Subject Line
+            </label>
+            <input id="subject" type="text" maxlength="300" autocomplete="off" spellcheck="false" placeholder="e.g. Internship Offer — Action Required">
+          </div>
+
+          <div class="field-row">
+            <label for="body">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              Email Message <span class="required">*</span>
+            </label>
+            <textarea id="body" rows="7" placeholder="Paste the full email text here…&#10;&#10;The more text you paste, the more accurate the analysis."></textarea>
+          </div>
+
+          <p id="form-err" class="form-err" role="alert" hidden></p>
+
+          <div class="form-actions">
+            <button class="btn-primary" type="submit" id="scanBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+              Scan Email
+            </button>
+            <button class="btn-ghost" type="button" id="clear">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+              Clear
+            </button>
+          </div>
+        </form>
+
+        <div class="disclaimer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <p>The risk score is a heuristic indicator, not proof an email is genuine or fraudulent. Always verify through the company's official website.</p>
+        </div>
+      </div>
+
+      <!-- Right: Results -->
+      <div class="card result-card" id="result" aria-live="polite">
+        <div class="result-empty">
+          <svg viewBox="0 0 80 80" fill="none" aria-hidden="true">
+            <circle cx="40" cy="40" r="38" stroke="var(--border)" stroke-width="2" stroke-dasharray="6 4"/>
+            <path d="M40 20L26 27v10c0 8.4 5.9 16.3 14 18.7 8.1-2.4 14-10.3 14-18.7V27L40 20Z" fill="var(--accent)" opacity=".12" stroke="var(--accent)" stroke-width="1.5"/>
+            <path d="M34 40l4 4 8-8" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
+          </svg>
+          <h3>No scan yet</h3>
+          <p>Paste a suspicious email on the left and click <strong>Scan Email</strong>. You'll instantly see a risk score, highlighted red flags, and what to do.</p>
+          <div class="tip-row">
+            <div class="tip"><span class="tip-dot low"></span>Low — Likely legitimate</div>
+            <div class="tip"><span class="tip-dot med"></span>Medium — Verify before acting</div>
+            <div class="tip"><span class="tip-dot high"></span>High — Strong scam signals</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       VIEW: URL SCANNER
+  ══════════════════════════════════ -->
+  <section id="v-url" class="view" hidden>
+    <div class="page-header">
+      <h2>Suspicious URL Scanner</h2>
+      <p>Paste any link to inspect it offline — it will never be opened or fetched.</p>
+    </div>
+    <div class="url-scanner-layout">
+      <div class="card">
+        <form id="url-form" novalidate>
+          <div class="field-row">
+            <label for="url-input">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              Paste a URL to inspect
+            </label>
+            <input id="url-input" type="text" placeholder="https://example.com/careers/apply" autocomplete="off" spellcheck="false">
+          </div>
+          <p id="url-err" class="form-err" hidden></p>
+          <div class="form-actions">
+            <button class="btn-primary" type="submit">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+              Inspect URL
+            </button>
+          </div>
+        </form>
+      </div>
+      <div class="card" id="url-result">
+        <p class="muted-center">Enter a URL above to see its safety signals.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       VIEW: HISTORY
+  ══════════════════════════════════ -->
+  <section id="v-feed" class="view" hidden>
+    <div class="page-header">
+      <h2>Analysis History</h2>
+      <p>All scans stored locally — raw email text is never saved.</p>
+    </div>
+    <div class="card">
+      <div class="filters">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <label class="sr" for="q">Search history</label>
+          <input id="q" type="search" placeholder="Search subject, sender or preview…">
+        </div>
+        <label class="sr" for="lvl">Filter by risk level</label>
+        <select id="lvl">
+          <option value="">All levels</option>
+          <option>High Risk</option>
+          <option>Medium Risk</option>
+          <option>Low Risk</option>
+        </select>
+        <span class="live-badge" id="live">
+          <span class="pulse-dot"></span> Live
+        </span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Time (UTC)</th>
+              <th>Risk Level</th>
+              <th>Score</th>
+              <th>Subject</th>
+              <th>Sender</th>
+              <th>Flags</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p id="feed-empty" class="empty-state" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8M12 8v8"/></svg>
+        No analyses yet. Scan an email or load demo data from the Dashboard.
+      </p>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       VIEW: DASHBOARD
+  ══════════════════════════════════ -->
+  <section id="v-dash" class="view" hidden>
+    <div class="page-header">
+      <h2>Threat Intelligence Dashboard</h2>
+      <p>Live statistics from all analysed emails stored in this session.</p>
+    </div>
+
+    <!-- KPI row -->
+    <div class="kpi-row" id="kpis"></div>
+
+    <!-- Charts row -->
+    <div class="dash-grid">
+      <div class="card chart-card">
+        <h3>Risk Distribution</h3>
+        <div class="donut-wrap">
+          <svg id="donut-svg" viewBox="0 0 200 200" role="img" aria-label="Risk distribution donut chart"></svg>
+          <div class="donut-legend" id="donut-legend"></div>
+        </div>
+      </div>
+      <div class="card chart-card">
+        <h3>Top Threat Indicators</h3>
+        <div id="top-bars"></div>
+      </div>
+    </div>
+
+    <!-- Recent activity -->
+    <div class="card">
+      <h3>Recent Scan Activity</h3>
+      <div id="recent-activity"></div>
+    </div>
+
+    <!-- Demo controls -->
+    <div class="card demo-card" id="demo" hidden>
+      <div class="demo-head">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <div>
+          <h3>Demo Controls</h3>
+          <p>Load 8 realistic synthetic emails, or clear all data before presenting.</p>
+        </div>
+      </div>
+      <div class="demo-actions">
+        <button class="btn-primary" id="seed">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+          Load Demo Emails
+        </button>
+        <button class="btn-danger" id="reset">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.01"/></svg>
+          Clear All Data
+        </button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ── DETAIL DRAWER ── -->
+<aside id="drawer" role="dialog" aria-modal="true" aria-labelledby="dr-title" hidden>
+  <div class="drawer-head">
+    <h2 id="dr-title">Analysis Details</h2>
+    <button class="btn-icon" id="dr-close" aria-label="Close details">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div id="dr-body"></div>
+</aside>
+<div id="drawer-overlay" class="drawer-overlay" hidden></div>
+
+<!-- ── TOAST ── -->
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

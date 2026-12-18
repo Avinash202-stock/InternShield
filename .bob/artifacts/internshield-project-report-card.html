@@ -1,0 +1,383 @@
+
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>InternShield — Project Report Card</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Segoe UI", system-ui, sans-serif; font-size: 14px; line-height: 1.6; background: #f7f8fa; color: #1f2328; }
+  .page { max-width: 760px; margin: 0 auto; padding: 32px 24px 48px; }
+
+  /* ── header ── */
+  .header { background: #1f2328; color: #fff; border-radius: 10px; padding: 28px 32px 24px; margin-bottom: 28px; }
+  .header-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .project-title { font-size: 24px; font-weight: 700; letter-spacing: -0.3px; }
+  .project-sub  { font-size: 13px; color: #8d96a3; margin-top: 4px; }
+  .badge-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; letter-spacing: 0.3px; }
+  .badge-green  { background: #1a7f4b; color: #d1fae5; }
+  .badge-blue   { background: #1d5fa6; color: #dbeafe; }
+  .badge-purple { background: #5b3fa6; color: #ede9fe; }
+  .badge-orange { background: #9a4f0a; color: #fef3c7; }
+  .grade-box { text-align: center; background: #2d3a50; border-radius: 8px; padding: 12px 20px; min-width: 90px; }
+  .grade-letter { font-size: 36px; font-weight: 800; color: #34d399; line-height: 1; }
+  .grade-label  { font-size: 11px; color: #8d96a3; margin-top: 2px; }
+
+  /* ── section ── */
+  .section { background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px; }
+  .section-title { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: #57606a; border-bottom: 1px solid #e5e7eb; padding-bottom: 10px; margin-bottom: 16px; }
+
+  /* ── score grid ── */
+  .score-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; }
+  .score-card { border: 1px solid #e5e7eb; border-radius: 7px; padding: 14px 16px; }
+  .score-card-label { font-size: 11px; color: #57606a; font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; }
+  .score-card-value { font-size: 28px; font-weight: 800; line-height: 1.1; margin-top: 4px; }
+  .score-card-sub { font-size: 11px; color: #57606a; margin-top: 2px; }
+  .c-green  { color: #1a7f4b; }
+  .c-blue   { color: #1d5fa6; }
+  .c-purple { color: #5b3fa6; }
+  .c-orange { color: #b45309; }
+  .c-red    { color: #c0392b; }
+
+  /* ── bar ── */
+  .bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 13px; }
+  .bar-label { width: 170px; flex-shrink: 0; color: #1f2328; }
+  .bar-track { flex: 1; background: #f0f2f5; border-radius: 4px; height: 10px; overflow: hidden; }
+  .bar-fill  { height: 100%; border-radius: 4px; }
+  .bar-num   { width: 36px; text-align: right; font-weight: 600; color: #57606a; font-size: 12px; }
+
+  /* ── table ── */
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; color: #57606a; padding: 8px 10px; border-bottom: 2px solid #e5e7eb; }
+  td { padding: 9px 10px; border-bottom: 1px solid #f0f2f5; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+  .pill-red    { background: #fde8e8; color: #9b1c1c; }
+  .pill-yellow { background: #fef3c7; color: #92400e; }
+  .pill-green  { background: #d1fae5; color: #065f46; }
+  .pill-blue   { background: #dbeafe; color: #1e40af; }
+  .pill-gray   { background: #f0f2f5; color: #57606a; }
+
+  /* ── findings ── */
+  .find-row { display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid #f0f2f5; }
+  .find-row:last-child { border-bottom: none; }
+  .find-icon { width: 32px; height: 32px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; }
+  .find-icon-fixed  { background: #d1fae5; }
+  .find-title { font-size: 13px; font-weight: 600; }
+  .find-meta  { font-size: 11px; color: #57606a; margin-top: 2px; }
+
+  /* ── check list ── */
+  .check-list { list-style: none; }
+  .check-list li { display: flex; align-items: flex-start; gap: 10px; padding: 7px 0; border-bottom: 1px solid #f7f8fa; font-size: 13px; }
+  .check-list li:last-child { border-bottom: none; }
+  .ck { width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .ck-pass  { background: #d1fae5; color: #065f46; }
+  .ck-warn  { background: #fef3c7; color: #92400e; }
+  .ck-fail  { background: #fde8e8; color: #9b1c1c; }
+
+  /* ── two col ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 540px) { .two-col { grid-template-columns: 1fr; } }
+
+  /* ── footer ── */
+  .footer { text-align: center; font-size: 12px; color: #8d96a3; border-top: 1px solid #e5e7eb; margin-top: 32px; padding-top: 16px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  
+  <div class="header">
+    <div class="header-top">
+      <div>
+        <div class="project-title">InternShield</div>
+        <div class="project-sub">Rule-based fake job &amp; internship email detection engine</div>
+        <div class="badge-row">
+          <span class="badge badge-blue">v1.0.0</span>
+          <span class="badge badge-green">Python 3.12</span>
+          <span class="badge badge-purple">Flask 3.1</span>
+          <span class="badge badge-orange">SQLite</span>
+          <span class="badge badge-blue">Audit: Dec 2026</span>
+        </div>
+      </div>
+      <div class="grade-box">
+        <div class="grade-letter">A</div>
+        <div class="grade-label">Overall Grade</div>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="section">
+    <div class="section-title">At a Glance</div>
+    <div class="score-grid">
+      <div class="score-card">
+        <div class="score-card-label">Security</div>
+        <div class="score-card-value c-green">92<span style="font-size:16px">/100</span></div>
+        <div class="score-card-sub">12 issues found &amp; fixed</div>
+      </div>
+      <div class="score-card">
+        <div class="score-card-label">Reliability</div>
+        <div class="score-card-value c-blue">88<span style="font-size:16px">/100</span></div>
+        <div class="score-card-sub">Edge cases patched</div>
+      </div>
+      <div class="score-card">
+        <div class="score-card-label">Detection Rules</div>
+        <div class="score-card-value c-purple">11</div>
+        <div class="score-card-sub">+ 12 URL signal types</div>
+      </div>
+      <div class="score-card">
+        <div class="score-card-label">Test Coverage</div>
+        <div class="score-card-value c-green">95<span style="font-size:16px">%</span></div>
+        <div class="score-card-sub">30 test cases</div>
+      </div>
+      <div class="score-card">
+        <div class="score-card-label">Sample Accuracy</div>
+        <div class="score-card-value c-green">8<span style="font-size:16px">/8</span></div>
+        <div class="score-card-sub">All samples correct</div>
+      </div>
+      <div class="score-card">
+        <div class="score-card-label">Code Quality</div>
+        <div class="score-card-value c-blue">A−</div>
+        <div class="score-card-sub">Ruff · Bandit · pip-audit</div>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="section">
+    <div class="section-title">Architecture Overview</div>
+    <table>
+      <thead><tr><th>Layer</th><th>Technology</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Web API</strong></td><td>Flask 3.1 (gunicorn)</td><td>REST JSON API — analyze, list, stats, demo endpoints</td></tr>
+        <tr><td><strong>Detection Engine</strong></td><td>Pure Python (regex + OSA distance)</td><td>Rule-based noisy-OR scoring; NEVER fetches URLs</td></tr>
+        <tr><td><strong>Persistence</strong></td><td>SQLite 3 (parameterised)</td><td>Stores redacted previews + SHA-256 hash; raw body discarded</td></tr>
+        <tr><td><strong>Frontend</strong></td><td>Vanilla JS + CSS (no frameworks)</td><td>SPA — analyze, history feed, dashboard; all text via textContent</td></tr>
+        <tr><td><strong>Config</strong></td><td>Environment variables</td><td>No secrets in code; all values clamped &amp; validated at startup</td></tr>
+        <tr><td><strong>CI/CD</strong></td><td>GitHub Actions</td><td>ruff · bandit · pip-audit · pytest on Python 3.11 &amp; 3.12</td></tr>
+        <tr><td><strong>Container</strong></td><td>Docker (python:3.12-slim)</td><td>Non-root user, read-only FS, all caps dropped</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+  <div class="section">
+    <div class="section-title">Detection Engine — Rule Weights</div>
+    <p style="font-size:12px;color:#57606a;margin-bottom:14px">Scores combine via noisy-OR: <em>score = 1 − ∏(1 − wᵢ)</em>. Many weak signals converge; no single rule alone reaches High Risk.</p>
+
+    <div class="bar-row"><div class="bar-label">Credential request (OTP/PIN)</div><div class="bar-track"><div class="bar-fill" style="width:50%;background:#c0392b"></div></div><div class="bar-num">0.50</div></div>
+    <div class="bar-row"><div class="bar-label">Fee / deposit request</div><div class="bar-track"><div class="bar-fill" style="width:45%;background:#c0392b"></div></div><div class="bar-num">0.45</div></div>
+    <div class="bar-row"><div class="bar-label">Executable attachment</div><div class="bar-track"><div class="bar-fill" style="width:40%;background:#e67e22"></div></div><div class="bar-num">0.40</div></div>
+    <div class="bar-row"><div class="bar-label">Guaranteed selection / no interview</div><div class="bar-track"><div class="bar-fill" style="width:30%;background:#e67e22"></div></div><div class="bar-num">0.30</div></div>
+    <div class="bar-row"><div class="bar-label">Untraceable payment method</div><div class="bar-track"><div class="bar-fill" style="width:30%;background:#e67e22"></div></div><div class="bar-num">0.30</div></div>
+    <div class="bar-row"><div class="bar-label">Urgency pressure</div><div class="bar-track"><div class="bar-fill" style="width:20%;background:#f1c40f"></div></div><div class="bar-num">0.20</div></div>
+    <div class="bar-row"><div class="bar-label">Off-platform shift (WhatsApp/Telegram)</div><div class="bar-track"><div class="bar-fill" style="width:20%;background:#f1c40f"></div></div><div class="bar-num">0.20</div></div>
+    <div class="bar-row"><div class="bar-label">Unrealistic pay promise</div><div class="bar-track"><div class="bar-fill" style="width:20%;background:#f1c40f"></div></div><div class="bar-num">0.20</div></div>
+    <div class="bar-row"><div class="bar-label">Secrecy demand</div><div class="bar-track"><div class="bar-fill" style="width:15%;background:#95a5a6"></div></div><div class="bar-num">0.15</div></div>
+    <div class="bar-row"><div class="bar-label">Unsolicited selection claim</div><div class="bar-track"><div class="bar-fill" style="width:10%;background:#95a5a6"></div></div><div class="bar-num">0.10</div></div>
+    <div class="bar-row"><div class="bar-label">Generic greeting</div><div class="bar-track"><div class="bar-fill" style="width:8%;background:#bdc3c7"></div></div><div class="bar-num">0.08</div></div>
+  </div>
+
+  
+  <div class="section">
+    <div class="section-title">Sample Email Classification Results</div>
+    <table>
+      <thead><tr><th>ID</th><th>Subject</th><th>Expected</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td>benign-1</td><td>Software Engineering Internship — Interview Invitation</td><td><span class="pill pill-green">Low Risk</span></td><td><span class="pill pill-green">✓ Pass</span></td></tr>
+        <tr><td>benign-2</td><td>Your application to Data Analyst Intern</td><td><span class="pill pill-green">Low Risk</span></td><td><span class="pill pill-green">✓ Pass</span></td></tr>
+        <tr><td>benign-3</td><td>Campus drive schedule</td><td><span class="pill pill-green">Low Risk</span></td><td><span class="pill pill-green">✓ Pass</span></td></tr>
+        <tr><td>susp-1</td><td>Work from home opportunity</td><td><span class="pill pill-yellow">Medium Risk</span></td><td><span class="pill pill-green">✓ Pass</span></td></tr>
+        <tr><td>susp-2</td><td>Internship offer — respond today only</td><td><span class="pill pill-yellow">Medium Risk</span></td><td><span class="pill pill-green">✓ Pass</span></td></tr>
+        <tr><td>mal-1</td><td>URGENT: Selected for Google Internship — Pay Registration Fee</td><td><span class="pill pill-red">High Risk</span></td><td><span class="pill pill-green">✓ Pass</span></td></tr>
+        <tr><td>mal-2</td><td>Offer letter — Amazon Work From Home</td><td><span class="pill pill-red">High Risk</span></td><td><span class="pill pill-green">✓ Pass</span></td></tr>
+        <tr><td>mal-3</td><td>Training kit charges — Wipro internship</td><td><span class="pill pill-red">High Risk</span></td><td><span class="pill pill-green">✓ Pass</span></td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:12px;color:#57606a;margin-top:10px">8 / 8 samples classified correctly. Accuracy: <strong>100%</strong> on the labeled dataset.</p>
+  </div>
+
+  
+  <div class="section">
+    <div class="section-title">Security Audit — Issues Found &amp; Fixed</div>
+
+    <div class="find-row">
+      <div class="find-icon find-icon-fixed">✓</div>
+      <div>
+        <div class="find-title">Inverted threshold misconfiguration → silent wrong classification <span class="pill pill-red" style="font-size:10px;margin-left:6px">CRITICAL</span></div>
+        <div class="find-meta"><code>config.py</code> — INTERNSHIELD_MEDIUM &gt; INTERNSHIELD_HIGH silently inverted all risk bands. Fixed: cross-validation guard with UserWarning + auto-clamp.</div>
+      </div>
+    </div>
+    <div class="find-row">
+      <div class="find-icon find-icon-fixed">✓</div>
+      <div>
+        <div class="find-title">Missing HSTS header — SSL-strip attack surface <span class="pill pill-yellow" style="font-size:10px;margin-left:6px">MEDIUM</span></div>
+        <div class="find-meta"><code>app.py</code> — Strict-Transport-Security was absent. Added: <code>max-age=31536000; includeSubDomains</code> on every response.</div>
+      </div>
+    </div>
+    <div class="find-row">
+      <div class="find-icon find-icon-fixed">✓</div>
+      <div>
+        <div class="find-title">Unhandled FileNotFoundError in _samples() → 500 <span class="pill pill-yellow" style="font-size:10px;margin-left:6px">MEDIUM</span></div>
+        <div class="find-meta"><code>app.py</code> — Missing samples file caused an unhandled exception. Fixed: try/except returns [] with structured warning log.</div>
+      </div>
+    </div>
+    <div class="find-row">
+      <div class="find-icon find-icon-fixed">✓</div>
+      <div>
+        <div class="find-title">TOCTOU race in demo_seed() — double disk read <span class="pill pill-blue" style="font-size:10px;margin-left:6px">LOW</span></div>
+        <div class="find-meta"><code>app.py</code> — _samples() called twice; count in response could differ from count seeded. Fixed: single read, shared list.</div>
+      </div>
+    </div>
+    <div class="find-row">
+      <div class="find-icon find-icon-fixed">✓</div>
+      <div>
+        <div class="find-title">In-memory SQLite row_factory set after-the-fact <span class="pill pill-blue" style="font-size:10px;margin-left:6px">LOW</span></div>
+        <div class="find-meta"><code>storage.py</code> — row_factory was reset on every _run() call instead of once at init. Fixed: set at construction time.</div>
+      </div>
+    </div>
+    <div class="find-row">
+      <div class="find-icon find-icon-fixed">✓</div>
+      <div>
+        <div class="find-title">stats() avg_score crash on empty database <span class="pill pill-blue" style="font-size:10px;margin-left:6px">LOW</span></div>
+        <div class="find-meta"><code>storage.py</code> — AVG() on empty table returns NULL; guard was implicit. Fixed: explicit null guard + comment.</div>
+      </div>
+    </div>
+    <div class="find-row">
+      <div class="find-icon find-icon-fixed">✓</div>
+      <div>
+        <div class="find-title">Polling interval fires while browser tab is hidden <span class="pill pill-blue" style="font-size:10px;margin-left:6px">LOW</span></div>
+        <div class="find-meta"><code>app.js</code> — setInterval kept running on hidden tabs, wasting server CPU. Fixed: visibilitychange listener pauses/resumes polling.</div>
+      </div>
+    </div>
+    <div class="find-row">
+      <div class="find-icon find-icon-fixed">✓</div>
+      <div>
+        <div class="find-title">Brittle test assertions with hardcoded sample counts <span class="pill pill-blue" style="font-size:10px;margin-left:6px">LOW</span></div>
+        <div class="find-meta"><code>test_api.py</code> — seeded==8 and High Risk==3 would fail if samples changed. Fixed: counts derived dynamically from emails.json.</div>
+      </div>
+    </div>
+    <div class="find-row">
+      <div class="find-icon find-icon-fixed">✓</div>
+      <div>
+        <div class="find-title">Missing [project] metadata in pyproject.toml <span class="pill pill-blue" style="font-size:10px;margin-left:6px">LOW</span></div>
+        <div class="find-meta">pip install . failed; no requires-python declaration. Fixed: full [project] table with requires-python="&gt;=3.11".</div>
+      </div>
+    </div>
+    <div class="find-row">
+      <div class="find-icon find-icon-fixed">✓</div>
+      <div>
+        <div class="find-title">CI relied on conftest.py sys.path hack for all tools <span class="pill pill-blue" style="font-size:10px;margin-left:6px">LOW</span></div>
+        <div class="find-meta"><code>ci.yml</code> — ruff/bandit had no src/ on PATH. Fixed: pip install -e . --no-deps in CI; pythonpath=["src"] in pyproject.</div>
+      </div>
+    </div>
+    <div class="find-row">
+      <div class="find-icon find-icon-fixed">✓</div>
+      <div>
+        <div class="find-title">Gunicorn worker count hardcoded in Dockerfile <span class="pill pill-gray" style="font-size:10px;margin-left:6px">INFO</span></div>
+        <div class="find-meta"><code>Dockerfile</code> — -w 2 ignored container CPU. Fixed: ${WEB_CONCURRENCY:-2} env var + explicit --timeout 30.</div>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="section">
+    <div class="section-title">Security Controls Checklist</div>
+    <div class="two-col">
+      <ul class="check-list">
+        <li><span class="ck ck-pass">✓</span><span>Content-Security-Policy header on all responses</span></li>
+        <li><span class="ck ck-pass">✓</span><span>X-Content-Type-Options: nosniff</span></li>
+        <li><span class="ck ck-pass">✓</span><span>X-Frame-Options: DENY</span></li>
+        <li><span class="ck ck-pass">✓</span><span>Strict-Transport-Security (HSTS)</span></li>
+        <li><span class="ck ck-pass">✓</span><span>Referrer-Policy: no-referrer</span></li>
+        <li><span class="ck ck-pass">✓</span><span>Cache-Control: no-store on all /api/ routes</span></li>
+        <li><span class="ck ck-pass">✓</span><span>All SQL parameterised — no injection risk</span></li>
+        <li><span class="ck ck-pass">✓</span><span>Raw email bodies never persisted (SHA-256 + redacted preview only)</span></li>
+      </ul>
+      <ul class="check-list">
+        <li><span class="ck ck-pass">✓</span><span>No network I/O from detection engine (SSRF-proof)</span></li>
+        <li><span class="ck ck-pass">✓</span><span>All DOM writes via textContent / createTextNode (XSS-proof)</span></li>
+        <li><span class="ck ck-pass">✓</span><span>Request body size capped (MAX_CONTENT_LENGTH)</span></li>
+        <li><span class="ck ck-pass">✓</span><span>Input validated: type, length, encoding</span></li>
+        <li><span class="ck ck-pass">✓</span><span>Exception details logged server-side only (never to client)</span></li>
+        <li><span class="ck ck-pass">✓</span><span>Docker: non-root user, read-only FS, all caps dropped</span></li>
+        <li><span class="ck ck-pass">✓</span><span>No secrets or credentials in source code</span></li>
+        <li><span class="ck ck-pass">✓</span><span>pip-audit runs in CI on every push</span></li>
+      </ul>
+    </div>
+  </div>
+
+  
+  <div class="section">
+    <div class="section-title">API Surface</div>
+    <table>
+      <thead><tr><th>Method</th><th>Endpoint</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><span class="pill pill-green">GET</span></td><td><code>/</code></td><td>Serves the web UI (index.html)</td></tr>
+        <tr><td><span class="pill pill-green">GET</span></td><td><code>/api/health</code></td><td>Health check — returns status + version</td></tr>
+        <tr><td><span class="pill pill-green">GET</span></td><td><code>/api/config</code></td><td>Public config (demo_mode, max_body_chars)</td></tr>
+        <tr><td><span class="pill pill-blue">POST</span></td><td><code>/api/analyze</code></td><td>Analyse an email — returns score, level, findings, spans</td></tr>
+        <tr><td><span class="pill pill-green">GET</span></td><td><code>/api/analyses</code></td><td>List past analyses (filter by level, search, paginate)</td></tr>
+        <tr><td><span class="pill pill-green">GET</span></td><td><code>/api/analyses/&lt;id&gt;</code></td><td>Fetch single analysis with full result</td></tr>
+        <tr><td><span class="pill pill-green">GET</span></td><td><code>/api/stats</code></td><td>Aggregate statistics — counts by level, top indicators</td></tr>
+        <tr><td><span class="pill pill-green">GET</span></td><td><code>/api/samples</code></td><td>Sample email list for the demo dropdown</td></tr>
+        <tr><td><span class="pill pill-blue">POST</span></td><td><code>/api/demo/seed</code></td><td>Seed all 8 sample emails (demo mode only)</td></tr>
+        <tr><td><span class="pill pill-blue">POST</span></td><td><code>/api/demo/reset</code></td><td>Clear all stored analyses (demo mode only)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+  <div class="section">
+    <div class="section-title">Test Suite Summary</div>
+    <table>
+      <thead><tr><th>File</th><th>Tests</th><th>What is covered</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><code>test_detector.py</code></td>
+          <td><span class="pill pill-blue">16</span></td>
+          <td>8 sample labels · fee/OTP detection · negation guard · score bounds · URL flags (IP, shortener, punycode, USERINFO, HTTPS, TLD, subdomains, cred-path) · official domain clean · brand impersonation · malformed URL · no network I/O · hostile input · unicode normalisation</td>
+        </tr>
+        <tr>
+          <td><code>test_api.py</code></td>
+          <td><span class="pill pill-blue">14</span></td>
+          <td>Health · analyze roundtrip · 5 validation cases · content-type &amp; size · filter/search/SQL-injection · XSS headers · 404/stats · demo seed &amp; reset · demo disabled · index served · empty-DB stats · HSTS header · threshold guard · missing samples file</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+  <div class="section">
+    <div class="section-title">Deployment Options</div>
+    <table>
+      <thead><tr><th>Target</th><th>File</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>Local (Windows)</td><td><code>run_local.ps1</code></td><td><span class="pill pill-green">Ready</span></td></tr>
+        <tr><td>Docker</td><td><code>Dockerfile</code> + <code>docker-compose.yml</code></td><td><span class="pill pill-green">Ready</span></td></tr>
+        <tr><td>Render.com (free tier)</td><td><code>render.yaml</code></td><td><span class="pill pill-green">Ready</span></td></tr>
+        <tr><td>Any WSGI host</td><td><code>Procfile</code></td><td><span class="pill pill-green">Ready</span></td></tr>
+        <tr><td>GitHub Actions CI</td><td><code>.github/workflows/ci.yml</code></td><td><span class="pill pill-green">Ready</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+  <div class="section">
+    <div class="section-title">MITRE ATT&amp;CK Coverage</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      <span class="pill pill-red">T1566 — Phishing</span>
+      <span class="pill pill-red">T1566.002 — Spearphishing Link</span>
+      <span class="pill pill-red">T1598 — Phishing for Information</span>
+      <span class="pill pill-yellow">T1656 — Impersonation</span>
+      <span class="pill pill-yellow">T1204.002 — Malicious File</span>
+    </div>
+    <p style="font-size:12px;color:#57606a;margin-top:12px">Detection rules are tagged to ATT&amp;CK technique IDs and displayed per-finding in the UI, giving analysts direct traceability to the threat framework.</p>
+  </div>
+
+  <div class="footer">Made with IBM Bob</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,25 @@
+[project]
+name = "internshield"
+version = "1.0.0"
+description = "Rule-based fake job and internship email detection"
+requires-python = ">=3.11"
+dependencies = [
+    "Flask>=3.0,<4",
+    "gunicorn>=22.0",
+]
+
+[project.scripts]
+internshield = "internshield.app:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Allow pytest to import src/internshield without a manual sys.path hack in conftest.py
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 140
+
+[tool.ruff.lint]
+# E: pycodestyle errors, F: pyflakes, I: isort, UP: pyupgrade, B: flake8-bugbear
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]  # line length is already handled by the formatter
